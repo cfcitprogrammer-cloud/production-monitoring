@@ -73,7 +73,7 @@ export type TelegramSubmissionResult =
 // --- 2. THE HELPER FUNCTION ---
 
 const GAS_WEBAPP_URL =
-  "https://script.google.com/macros/s/AKfycby6WVeMn-9ZeO0EFHx44iGlALzeLYcXZpwigb792tMIFS4Fn2wPTXWokYnmtTZw7Zs/exec";
+  "https://script.google.com/macros/s/AKfycbwb02rxTDQ54SECuHlNL0rXJ596N6ZRzphQhmcxnqP2Hl5XoNleZXvJU7ID0X6svG0/exec";
 
 export const submitProductionOverview = async (
   payload: ProductionData,

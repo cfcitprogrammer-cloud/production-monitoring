@@ -41,7 +41,6 @@ export default function SFMainForm() {
   // ======================
   // STATE MANAGEMENT
   // ======================
-  const [loading, setLoading] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
   const [itemCodes, setItemCodes] = useState<ItemCode[]>([]);
@@ -75,8 +74,6 @@ export default function SFMainForm() {
   // ======================
   useEffect(() => {
     const fetchItemCodes = async () => {
-      setLoading(true);
-
       let query = supabase
         .from("sf_sku")
         .select("id, item_code, item_description, uom")
@@ -96,8 +93,6 @@ export default function SFMainForm() {
       } else if (data) {
         setItemCodes(data);
       }
-
-      setLoading(false);
     };
 
     const delayDebounce = setTimeout(() => {
