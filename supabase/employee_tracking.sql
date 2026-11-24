@@ -6,12 +6,12 @@
 --   * The app now requires a Supabase Auth login.
 --   * Each insert runs with the employee's JWT attached, so the
 --     column default reads the name from the JWT claims.
---   * Preferred claim: user_metadata.full_name
---   * Fallback claim: email
+--   * Preferred claim: user_metadata.display_name
+--   * Fallbacks: user_metadata.full_name, user_metadata.name, email
 --
 -- Set the employee name when creating the user in
 -- Authentication -> Users -> Add user -> User Metadata:
---   { "full_name": "Juan Dela Cruz" }
+--   { "display_name": "Juliet Nesperos" }
 -- ============================================================
 
 do $$
@@ -53,7 +53,12 @@ declare
 begin
   foreach target_table in array submission_tables loop
     execute format(
-      'alter table public.%I add column if not exists submitted_by text default coalesce(auth.jwt() -> ''user_metadata'' ->> ''full_name'', auth.jwt() ->> ''email'')',
+      'alter table public.%I add column if not exists submitted_by text',
+      target_table
+    );
+
+    execute format(
+      'alter table public.%I alter column submitted_by set default coalesce(auth.jwt() -> ''user_metadata'' ->> ''display_name'', auth.jwt() -> ''user_metadata'' ->> ''full_name'', auth.jwt() -> ''user_metadata'' ->> ''name'', auth.jwt() ->> ''email'')',
       target_table
     );
 
@@ -61,11 +66,18 @@ begin
       'comment on column public.%I.submitted_by is ''Employee name captured from the signed-in Supabase Auth user at insert time''',
       target_table
     );
+
+    -- Repair rows that were already saved with the email address instead of the name.
+    execute format(
+      'update public.%I t set submitted_by = u.raw_user_meta_data ->> ''display_name'' from auth.users u where t.submitted_by = u.email and u.raw_user_meta_data ->> ''display_name'' is not null',
+      target_table
+    );
   end loop;
 end $$;
 
--- Existing rows stay NULL because the original submitter is unknown.
--- New rows will be filled automatically.
+-- Rows saved before this change with no user stay NULL (submitter unknown).
+-- Rows that were saved with the email address are repaired to display_name above.
+-- New rows are filled automatically.
 
 -- ============================================================
 -- OPTIONAL: only if Row Level Security is enabled on these tables.

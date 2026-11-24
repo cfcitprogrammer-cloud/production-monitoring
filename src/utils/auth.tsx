@@ -24,10 +24,13 @@ function getEmployeeName(user: User | null): string {
   if (!user) return "";
 
   const meta = user.user_metadata ?? {};
+  const displayName =
+    typeof meta.display_name === "string" ? meta.display_name.trim() : "";
   const fullName =
     typeof meta.full_name === "string" ? meta.full_name.trim() : "";
   const name = typeof meta.name === "string" ? meta.name.trim() : "";
 
+  if (displayName) return displayName;
   if (fullName) return fullName;
   if (name) return name;
 
