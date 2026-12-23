@@ -8,6 +8,7 @@ import {
   GraphNode,
   Star,
   Box,
+  LayoutList,
 } from "@gravity-ui/icons";
 import { Button, Drawer } from "@heroui/react";
 
@@ -21,8 +22,11 @@ export default function Sidebar() {
   }[] = [
     { icon: ChartColumn, label: "Dashboard", url: "/" },
     { icon: Flame, label: "Bihon", url: "/bihon" },
+    { icon: LayoutList, label: "Bihon Overview", url: "/bihon-overview" },
     { icon: Cup, label: "Snackfood", url: "/snackfood" },
+    { icon: LayoutList, label: "Snackfood Overview", url: "/snackfood-overview" },
     { icon: Star, label: "Canton", url: "/canton" },
+    { icon: LayoutList, label: "Canton Overview", url: "/canton-overview" },
     { icon: Box, label: "KF Sotanghon", url: "/sotanghon" },
     { icon: Box, label: "KF Hobe Express", url: "/kf-he" },
     { icon: Box, label: "KF Canton", url: "/kf-canton" },

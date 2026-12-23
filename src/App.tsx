@@ -1,9 +1,12 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 import BihonPage from "./pages/bh";
+import BihonOverviewPage from "./pages/bh-overview";
 import Snackfood from "./pages/sf";
+import SnackfoodOverviewPage from "./pages/sf-overview";
 import SummaryPage from "./pages/summary";
 import LoginPage from "./pages/login";
 import CatmonPage from "./pages/catmon";
+import CantonOverviewPage from "./pages/canton-overview";
 import SotanghonPage from "./pages/sotanghon";
 import HEPage from "./pages/he";
 import KFCantonPage from "./pages/kf_canton";
@@ -21,8 +24,11 @@ function App() {
         <Route element={<RequireAuth />}>
           <Route path="/" element={<ManufacturingDashboard />} />
           <Route path="/bihon" element={<BihonPage />} />
+          <Route path="/bihon-overview" element={<BihonOverviewPage />} />
           <Route path="/snackfood" element={<Snackfood />} />
+          <Route path="/snackfood-overview" element={<SnackfoodOverviewPage />} />
           <Route path="/canton" element={<CatmonPage />} />
+          <Route path="/canton-overview" element={<CantonOverviewPage />} />
           <Route path="/sotanghon" element={<SotanghonPage />} />
           <Route path="/kf-he" element={<HEPage />} />
           <Route path="/kf-canton" element={<KFCantonPage />} />
